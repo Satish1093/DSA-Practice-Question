@@ -9,18 +9,17 @@ public:
         for(char ch : s1){
             freq1[ch-'a']++;
         }
-            for(int i = 0;i<n;i++){
-                freq2[s2[i] - 'a']++;
-            } 
-                if(freq1 == freq2)return true;
-                for(int right =n ;right<m;right++){
-                    freq2[s2[right]-'a']++;
-                    freq2[s2[right-n]-'a']--;
-                    if(freq1 == freq2)return true;
+        for(int i=0;i<n;i++){
+            freq2[s2[i]-'a']++;
+        }
+        if(freq1 == freq2)return true;
+        for(int right= n;right<m;right++){
+            freq2[s2[right]-'a']++;
+            freq2[s2[right-n]-'a']--;
+            if(freq1 == freq2)return true;
+        }
 
-                }
-                return false;
-            
         
+        return false;
     }
 };
